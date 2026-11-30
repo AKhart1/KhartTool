@@ -126,12 +126,14 @@
     .stage-wrap { margin-top: 8px; position: relative; overflow-x: clip; }
 
     /* ---------- playground ---------- */
-    .stage { position: relative; height: 560px; max-width: 1480px; margin: 0 auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    /* "Watch it work" lands with the pill just under the sticky header, not behind it */
+    #playground { scroll-margin-top: 92px; }
+    .stage { position: relative; height: 620px; max-width: 1480px; margin: 0 auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
     /* borderless: a soft mist behind the files that fades into the page, and the eye drawn in ASCII */
     .stage::before { content: ""; position: absolute; inset: -40px 0 -20px; pointer-events: none;
       background: radial-gradient(ellipse 46% 52% at 50% 56%, rgba(47,105,207,.20), rgba(30,79,168,.08) 50%, transparent 78%),
                   radial-gradient(ellipse 30% 30% at 50% 60%, rgba(110,168,247,.10), transparent 70%); }
-    #scene-eye { position: absolute; left: 50%; top: 58%; width: 460px; height: 460px; transform: translate(-50%, -50%); pointer-events: none; opacity: .14;
+    #scene-eye { position: absolute; left: 50%; top: 58%; width: 500px; height: 500px; transform: translate(-50%, -50%); pointer-events: none; opacity: .14;
       -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%); mask-image: radial-gradient(circle, #000 55%, transparent 72%); }
     .pill { position: absolute; z-index: 3; left: 50%; top: 16px; transform: translateX(-50%); width: min(360px, 86%); display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 30px; background: rgba(12,12,14,.9); border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 var(--hi), 0 20px 50px -20px rgba(0,0,0,.9); cursor: pointer; transition: border-color .2s, box-shadow .2s; text-align: left; }
     .pill.hot { border-color: rgba(110,168,247,.8); box-shadow: inset 0 1px 0 var(--hi), 0 0 0 4px rgba(74,140,240,.18), 0 20px 50px -20px rgba(0,0,0,.9); }
@@ -160,7 +162,8 @@
     .file:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); }
     .file[aria-pressed="true"] { background: rgba(51,153,255,.28); border-color: rgba(153,209,255,.7); }
     .file.made { border-color: rgba(153,209,255,.8); animation: pop .5s var(--ease); }
-    .file.dragging { z-index: 2; transition: none; opacity: .92; cursor: grabbing; box-shadow: 0 14px 30px -8px rgba(0,0,0,.7); }
+    .file.dragging { z-index: 2; transition: none; opacity: .94; cursor: grabbing; will-change: transform; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); }
+    .file.gliding { z-index: 2; will-change: transform; }
     /* Windows 11 style desktop icons: a 48px Fluent page with a folded corner, or a photo thumbnail */
     .file .ico { position: relative; width: 48px; height: 48px; flex: none; display: grid; place-items: center; }
     .file .ico svg { width: 48px; height: 48px; display: block; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.45)); }
@@ -212,7 +215,12 @@
     .toast .row button.primary { background: linear-gradient(180deg, var(--blue-top), var(--blue-bottom)); border-color: rgba(255,255,255,.35); }
 
     /* ---------- for everyone ---------- */
-    .aud { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: none; }
+    .aud { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .aud::-webkit-scrollbar { display: none; }
+    /* soft edges show there is more to scroll on that side */
+    .aud.fade-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 72px), transparent); }
+    .aud.fade-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 72px); mask-image: linear-gradient(90deg, transparent, #000 72px); }
+    .aud.fade-l.fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 72px, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(90deg, transparent, #000 72px, #000 calc(100% - 72px), transparent); }
     .aud::-webkit-scrollbar { display: none; }
     .aud button { flex: none; display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px 0 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(14,14,16,.6); cursor: pointer; font-size: 15px; color: var(--text-2); transition: background .2s, color .2s, border-color .2s; }
     .aud button canvas { width: 36px; height: 36px; border-radius: 50%; background: #050506; }
@@ -387,7 +395,7 @@
       .changes tbody td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
       .changes tbody td:last-child { grid-column: 2; grid-row: 1; text-align: right; }
       .rrow { grid-template-columns: 1fr; }
-      .stage { height: 780px; }
+      .stage { height: 820px; }
       .hint { white-space: normal; text-align: center; width: max-content; max-width: 88%; }
       .files { left: 8px; right: 8px; }
       .file { width: 96px; height: 88px; font-size: 11.5px; gap: 4px; padding-top: 6px; }
@@ -1441,7 +1449,7 @@
           slices.forEach(function (g, k) { g.classList.add(k === chosen ? "chosen" : "gone"); });
           wheelSvg.classList.remove("opening");
           if (chosen >= 0) grp.classList.add("picked"); else wheelSvg.classList.add("closing");
-          setTimeout(function () { if (!wheelOpen) { wheelSvg.innerHTML = ""; wheelSvg.classList.remove("closing"); layer.classList.remove("open"); heavyPause(false); } }, chosen >= 0 ? 240 : 160);
+          setTimeout(function () { if (!wheelOpen) { wheelSvg.innerHTML = ""; wheelSvg.classList.remove("closing"); layer.classList.remove("open"); heavyPause(!!dragging); } }, chosen >= 0 ? 240 : 160);
           slices = []; hot = -1;
         }
         function ringDistance(x, y) {
@@ -1556,6 +1564,7 @@
         });
 
         // ---- drag and drop with a ghost
+        var dragX = 0, dragY = 0, baseL = 0, baseT = 0, dragW = 0, dragH = 0, dragFrame = 0;
         var dragging = null, dragMoved = false, startX = 0, startY = 0, lastPt = null, grabX = 0, grabY = 0, home = null, dismissed = false;
         // the real icon moves under the pointer, like Explorer; it returns home after a drop on the pill or a wheel slice
         filesBox.addEventListener("pointerdown", function (e) {
@@ -1568,10 +1577,16 @@
         filesBox.addEventListener("pointermove", function (e) {
           if (!dragging) return;
           if (!dragMoved && Math.hypot(e.clientX - startX, e.clientY - startY) < 6) return;
-          if (!dragMoved) { dragMoved = true; firstTouch(); hideToast(); closeWheel(); dragging.classList.add("dragging"); }
+          if (!dragMoved) {
+            dragMoved = true; firstTouch(); hideToast(); closeWheel();
+            dragging.classList.add("dragging"); dragW = dragging.offsetWidth; dragH = dragging.offsetHeight;
+            baseL = dragging.offsetLeft; baseT = dragging.offsetTop; heavyPause(true);
+          }
+          // the icon follows the pointer with a GPU transform, written once per frame (no layout work while dragging)
           var fr = filesBox.getBoundingClientRect();
-          dragging.style.left = Math.min(fr.width - dragging.offsetWidth, Math.max(0, e.clientX - fr.left - grabX)) + "px";
-          dragging.style.top = Math.min(fr.height - dragging.offsetHeight, Math.max(0, e.clientY - fr.top - grabY)) + "px";
+          dragX = Math.min(fr.width - dragW, Math.max(0, e.clientX - fr.left - grabX)) - baseL;
+          dragY = Math.min(fr.height - dragH, Math.max(0, e.clientY - fr.top - grabY)) - baseT;
+          if (!dragFrame) dragFrame = requestAnimationFrame(function () { dragFrame = 0; if (dragging) dragging.style.transform = "translate3d(" + dragX + "px," + dragY + "px,0)"; });
           lastPt = [e.clientX, e.clientY];
           if (e.shiftKey && !mods.shift) setMod("shift", true); if (e.ctrlKey && !mods.ctrl) setMod("ctrl", true);
           if (wheelOpen) {
@@ -1587,7 +1602,22 @@
           var b = dragging; dragging = null; b.classList.remove("dragging");
           if (!dragMoved) return;
           setTimeout(function () { dragMoved = false; }, 0);
-          function goHome() { b.style.left = home.left; b.style.top = home.top; }
+          if (dragFrame) { cancelAnimationFrame(dragFrame); dragFrame = 0; }
+          if (!wheelOpen) heavyPause(false);
+          var endL = baseL + dragX, endT = baseT + dragY;
+          // leave the icon where it was dropped
+          b.style.transform = ""; b.style.left = endL + "px"; b.style.top = endT + "px";
+          // or glide it back to its place (after a drop on the pill or a wheel slice)
+          function goHome() {
+            var hl = parseFloat(home.left) || 0, ht = parseFloat(home.top) || 0;
+            b.style.left = home.left; b.style.top = home.top;
+            if (paused()) return;
+            b.classList.add("gliding"); b.style.transition = "none"; b.style.transform = "translate3d(" + (endL - hl) + "px," + (endT - ht) + "px,0)";
+            requestAnimationFrame(function () { requestAnimationFrame(function () {
+              b.style.transition = "transform .32s cubic-bezier(.2,.8,.2,1)"; b.style.transform = "";
+              setTimeout(function () { b.style.transition = ""; b.classList.remove("gliding"); }, 360);
+            }); });
+          }
           if (dismissed && mode() !== "preset") { goHome(); say("Left the wheel: nothing happens."); return; }
           if (wheelOpen) {
             var i = sliceAt(e.clientX, e.clientY);
@@ -1762,6 +1792,47 @@
         }, { threshold: .4 });
         io.observe($("chain-panel"));
       }
+
+      // ============================================================ "For everyone" chips: the normal mouse wheel scrolls the row sideways, smoothly
+      (function () {
+        var row = $("aud"); if (!row) return;
+        var target = null, raf = 0;
+        function max() { return Math.max(0, row.scrollWidth - row.clientWidth); }
+        function edges() { var m = max(); row.classList.toggle("fade-l", row.scrollLeft > 2); row.classList.toggle("fade-r", m > 2 && row.scrollLeft < m - 2); }
+        function step() {
+          raf = 0; if (target == null) return;
+          var cur = row.scrollLeft, diff = target - cur;
+          if (Math.abs(diff) < 0.5) { row.scrollLeft = target; target = null; edges(); return; }
+          row.scrollLeft = cur + diff * 0.16; raf = requestAnimationFrame(step);
+        }
+        row.addEventListener("wheel", function (e) {
+          var m = max(); if (m <= 0 || e.ctrlKey) return;
+          var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (!d) return;
+          if (e.deltaMode === 1) d *= 32; else if (e.deltaMode === 2) d *= row.clientWidth;
+          var from = target == null ? row.scrollLeft : target;
+          if ((d < 0 && from <= 1) || (d > 0 && from >= m - 1)) return;     // at either end the page scrolls on as usual
+          e.preventDefault();
+          target = Math.max(0, Math.min(m, from + d * 1.2));
+          if (paused()) { row.scrollLeft = target; target = null; edges(); return; }
+          if (!raf) raf = requestAnimationFrame(step);
+        }, { passive: false });
+        // clicking (or tabbing to) a chip near an edge slides the row so that chip sits in the middle
+        // and the next ones come into view
+        function centre(chip) {
+          var m = max(); if (m <= 0) return;
+          var to = Math.max(0, Math.min(m, chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2));
+          if (Math.abs(to - row.scrollLeft) < 2) return;
+          target = to;
+          if (paused()) { row.scrollLeft = target; target = null; edges(); return; }
+          if (!raf) raf = requestAnimationFrame(step);
+        }
+        row.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) centre(b); });
+        row.addEventListener("focusin", function (e) { var b = e.target.closest("button"); if (b && !b.matches(":hover")) centre(b); });
+        row.addEventListener("scroll", edges, { passive: true });
+        addEventListener("resize", edges);
+        new MutationObserver(edges).observe(row, { childList: true });
+        edges();
+      })();
 
       // ============================================================ heading light: runs once per heading as it scrolls in
       (function () {
