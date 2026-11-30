@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>KhartTool – drop a file, pick a format, done (free, offline, Windows)</title>
-  <meta name="description" content="KhartTool is a free, offline drag-and-drop tool for Windows 10 and 11. Convert, compress and clean images, PDFs, Word files, spreadsheets, audio, video and archives. Nothing is uploaded." />
+  <meta name="description" content="Free offline file converter for Windows 10 and 11. Drag and drop to convert, compress and clean images (HEIC, WEBP, PNG), PDFs, Word files, spreadsheets, audio, video and archives. Nothing is uploaded." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="KhartTool 0.2 – drop a file, the wheel already knows" />
   <meta property="og:description" content="Free Windows app. Drop a file, hold Shift for formats or Ctrl for tools, or run a preset. Works offline, nothing is uploaded." />
@@ -12,12 +12,33 @@
   <meta property="og:image" content="https://akhart1.github.io/KhartTool/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="KhartTool: the blinking eye logo next to the words Drop a file. The wheel already knows." />
+  <meta property="og:site_name" content="KhartTool" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#08080A" />
+  <meta name="twitter:title" content="KhartTool – drop a file, the wheel already knows" />
+  <meta name="twitter:description" content="Free Windows app. Convert, compress and clean images, PDFs, documents, audio and video by drag and drop. Works offline, nothing is uploaded." />
+  <meta name="twitter:image" content="https://akhart1.github.io/KhartTool/og-image.png" />
+  <link rel="canonical" href="https://akhart1.github.io/KhartTool/" />
+  <meta name="theme-color" content="#000000" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KhartTool",
+    "description": "Free drag-and-drop file tool for Windows 10 and 11. Convert, compress and clean images, PDFs, Word files, spreadsheets, audio, video and archives offline. Nothing is uploaded.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+    "url": "https://akhart1.github.io/KhartTool/",
+    "downloadUrl": "https://github.com/AKhart1/KhartTool/releases/latest",
+    "image": "https://akhart1.github.io/KhartTool/og-image.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "AKhart1", "url": "https://github.com/AKhart1" }
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2308080a'/%3E%3Cpath d='M5 16c3-5 7-7 11-7s8 2 11 7c-3 5-7 7-11 7s-8-2-11-7z' fill='none' stroke='white' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%236EA8F7'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --slate: #2B3A55; --mauve: #614F60; --teal: #204B4A; --plum: #4B3B5E;
+      --glow-a: #1E4FA8; --glow-b: #2F69CF;
       --panel: rgba(8, 8, 10, .86); --panel-solid: #08080A; --field: #1C1C1F; --field-hover: #26262A;
       --blue-top: #6EA8F7; --blue-bottom: #2F69CF; --blue-glow: #4A8CF0;
       --text: #FFFFFF; --text-2: rgba(255,255,255,.74); --text-3: rgba(255,255,255,.60);
@@ -29,7 +50,7 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body { margin: 0; background: #050507; color: var(--text); font: 400 17px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body { margin: 0; background: #000; color: var(--text); font: 400 17px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     img { max-width: 100%; height: auto; display: block; }
     a { color: inherit; }
     button, input, select, textarea { font: inherit; color: inherit; }
@@ -37,23 +58,25 @@
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     /* ---------- backdrop ---------- */
-    .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #030304; }
-    .blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(90px); opacity: .5; will-change: transform; }
-    .blob.slate { background: radial-gradient(circle, #34507A, transparent 62%); left: -22vmax; top: -24vmax; animation: drift-a 52s ease-in-out infinite alternate; }
-    .blob.mauve { background: radial-gradient(circle, #7A5E78, transparent 62%); right: -26vmax; top: -10vmax; animation: drift-b 64s ease-in-out infinite alternate; }
-    .blob.teal  { background: radial-gradient(circle, #23615F, transparent 62%); left: 10vmax; bottom: -38vmax; animation: drift-c 46s ease-in-out infinite alternate; }
-    .blob.plum  { background: radial-gradient(circle, #5A4475, transparent 62%); right: -10vmax; bottom: -30vmax; opacity: .35; animation: drift-a 70s ease-in-out infinite alternate-reverse; }
+    .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #000; }
+    .blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(100px); opacity: .22; will-change: transform; }
+    .blob.slate { background: radial-gradient(circle, var(--glow-a), transparent 62%); left: calc(50% - 35vmax); top: -46vmax; opacity: .34; animation: drift-a 52s ease-in-out infinite alternate; }
+    .blob.mauve { background: radial-gradient(circle, var(--glow-b), transparent 62%); right: -40vmax; top: 30vmax; opacity: .12; animation: drift-b 64s ease-in-out infinite alternate; }
+    .blob.teal  { background: radial-gradient(circle, var(--glow-a), transparent 62%); left: -40vmax; bottom: -30vmax; opacity: .14; animation: drift-c 46s ease-in-out infinite alternate; }
+    .blob.plum  { background: radial-gradient(circle, #000, transparent 62%); right: -10vmax; bottom: -30vmax; opacity: 0; animation: drift-a 70s ease-in-out infinite alternate-reverse; }
     .backdrop .scrollshift { position: absolute; inset: 0; transform: translate3d(0, calc(var(--scroll, 0) * -14vh), 0); }
     @keyframes drift-a { to { transform: translate3d(12vw, 8vh, 0) scale(1.08); } }
     @keyframes drift-b { to { transform: translate3d(-10vw, 14vh, 0) scale(.94); } }
     @keyframes drift-c { to { transform: translate3d(8vw, -12vh, 0) scale(1.1); } }
     #halftone { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .backdrop::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, rgba(3,3,4,.25) 30%, rgba(3,3,4,.7) 100%); }
+    .backdrop::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(0,0,0,.65) 100%); }
 
     /* ---------- glass ---------- */
-    .glass { background: var(--panel); border: 1px solid var(--rim); box-shadow: inset 0 1px 0 var(--hi), 0 30px 80px -40px rgba(0,0,0,.9); }
+    /* cards are solid (the page behind is black anyway); only the sticky header blurs what scrolls under it,
+       so the animated background never forces the browser to re-blur two dozen panels */
+    .glass { background: rgba(10,10,12,.9); border: 1px solid var(--rim); box-shadow: inset 0 1px 0 var(--hi), 0 30px 80px -40px rgba(0,0,0,.9); }
     @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .glass { background: rgba(8,8,10,.78); -webkit-backdrop-filter: blur(28px) saturate(140%); backdrop-filter: blur(28px) saturate(140%); }
+      .nav.glass { background: rgba(8,8,10,.72); -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%); }
     }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .18s var(--ease), box-shadow .18s var(--ease), background .18s; }
     .btn:active { transform: scale(.98); }
@@ -63,8 +86,8 @@
     .btn-glass:hover { background: rgba(255,255,255,.1); }
     .btn svg { width: 18px; height: 18px; }
     .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; font-size: 14px; color: var(--text-2); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
-    .pro { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: #fff; background: linear-gradient(180deg, rgba(110,168,247,.55), rgba(47,105,207,.55)); border: 1px solid rgba(110,168,247,.6); }
-    .free { display: inline-flex; align-items: center; height: 18px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--text-2); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+    .pro { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: #fff; background: linear-gradient(180deg, rgba(110,168,247,.55), rgba(47,105,207,.55)); border: 1px solid rgba(110,168,247,.6); }
+    .free { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: var(--text-2); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
     kbd, .key { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 26px; padding: 0 9px; border-radius: 8px; font: 600 13px/1 var(--font); color: #fff; background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05)); border: 1px solid rgba(255,255,255,.22); border-bottom-width: 2px; box-shadow: inset 0 1px 0 rgba(255,255,255,.2); }
 
     /* ---------- layout ---------- */
@@ -72,6 +95,12 @@
     section { padding: 110px 0 0; }
     h1, h2, h3 { font-family: var(--font-display); letter-spacing: -.015em; margin: 0; font-weight: 600; }
     h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.08; max-width: 24ch; }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .js-sweep section h2 { background: linear-gradient(100deg, #fff 0 42%, #9CC3FA 48%, #fff 50%, #6EA8F7 52%, #fff 58% 100%) 100% 0 / 260% 100% no-repeat;
+        -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .js-sweep section h2.lit { animation: h2-sweep 1.6s cubic-bezier(.4,0,.2,1) .1s both; }
+    }
+    @keyframes h2-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
     h3 { font-size: 21px; line-height: 1.25; }
     .lead { font-size: 19px; color: var(--text-2); max-width: 60ch; margin: 18px 0 0; }
     p { margin: 0; }
@@ -88,17 +117,23 @@
     .nav .btn { min-height: 40px; padding: 0 18px; font-size: 15px; }
 
     /* ---------- hero ---------- */
-    .hero { padding-top: 64px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
-    .hero h1 { font-size: clamp(44px, 5.4vw, 70px); line-height: 1.0; letter-spacing: -.03em; }
+    .hero { padding-top: 38px; text-align: center; }
+    .hero h1 { font-size: clamp(40px, 5vw, 66px); line-height: 1.0; letter-spacing: -.035em; text-wrap: balance; text-shadow: 0 0 42px rgba(74,140,240,.28), 0 0 2px rgba(255,255,255,.15); }
     .hero h1 span { display: block; color: var(--text-2); }
-    .hero .lead { font-size: 19px; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-    .stage-wrap { margin-top: 56px; }
+    .hero .lead { font-size: 19px; margin-left: auto; margin-right: auto; max-width: 58ch; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; justify-content: center; }
+    .hero-note { font-size: 14px; color: var(--text-3); margin: 14px 0 0; }
+    .stage-wrap { margin-top: 8px; position: relative; overflow-x: clip; }
 
     /* ---------- playground ---------- */
-    .stage { position: relative; border-radius: 32px; height: 600px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; background: rgba(0, 0, 0, .5); }
-    .pill { position: absolute; z-index: 3; left: 50%; top: 26px; transform: translateX(-50%); width: min(360px, 86%); display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 30px; background: rgba(12,12,14,.9); border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 var(--hi), 0 20px 50px -20px rgba(0,0,0,.9); cursor: pointer; transition: border-color .2s, box-shadow .2s; text-align: left; }
+    .stage { position: relative; height: 470px; max-width: 1480px; margin: 0 auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    /* borderless: a soft mist behind the files that fades into the page, and the eye drawn in ASCII */
+    .stage::before { content: ""; position: absolute; inset: -40px 0 -20px; pointer-events: none;
+      background: radial-gradient(ellipse 46% 52% at 50% 56%, rgba(47,105,207,.20), rgba(30,79,168,.08) 50%, transparent 78%),
+                  radial-gradient(ellipse 30% 30% at 50% 60%, rgba(110,168,247,.10), transparent 70%); }
+    #scene-eye { position: absolute; left: 50%; top: 60%; width: 400px; height: 400px; transform: translate(-50%, -50%); pointer-events: none; opacity: .14;
+      -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%); mask-image: radial-gradient(circle, #000 55%, transparent 72%); }
+    .pill { position: absolute; z-index: 3; left: 50%; top: 16px; transform: translateX(-50%); width: min(360px, 86%); display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 30px; background: rgba(12,12,14,.9); border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 var(--hi), 0 20px 50px -20px rgba(0,0,0,.9); cursor: pointer; transition: border-color .2s, box-shadow .2s; text-align: left; }
     .pill.hot { border-color: rgba(110,168,247,.8); box-shadow: inset 0 1px 0 var(--hi), 0 0 0 4px rgba(74,140,240,.18), 0 20px 50px -20px rgba(0,0,0,.9); }
     .pill canvas { width: 52px; height: 52px; flex: none; }
     .pill-text { min-width: 0; flex: 1; }
@@ -106,7 +141,7 @@
     .pill-sub { display: block; font-size: 13.5px; color: var(--text-3); line-height: 1.3; height: 18px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     .preset-btn { margin-top: 5px; width: 100%; display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 10px 0 12px; border-radius: 999px; background: #1C1C1F; border: 1px solid rgba(255,255,255,.08); font-size: 14px; cursor: pointer; }
     .preset-btn svg { width: 14px; height: 14px; opacity: .8; }
-    .preset-menu { position: absolute; z-index: 6; left: 50%; top: 116px; transform: translateX(-50%); width: min(300px, 80%); max-height: 330px; overflow: auto; padding: 8px; border-radius: 18px; background: rgba(14,14,16,.96); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 60px -20px #000; display: none; scrollbar-width: thin; }
+    .preset-menu { position: absolute; z-index: 6; left: 50%; top: 106px; transform: translateX(-50%); width: min(300px, 80%); max-height: 330px; overflow: auto; padding: 8px; border-radius: 18px; background: rgba(14,14,16,.96); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 60px -20px #000; display: none; scrollbar-width: thin; }
     .preset-menu.open { display: block; animation: rise .18s var(--ease); }
     .preset-menu .group { font-size: 12px; color: var(--text-3); padding: 8px 10px 4px; }
     .preset-menu button { width: 100%; text-align: left; display: block; padding: 7px 10px; border-radius: 10px; border: 0; background: none; cursor: pointer; }
@@ -120,25 +155,27 @@
     @keyframes rise { from { opacity: 0; transform: translate(-50%, 6px); } }
 
     /* desktop: icons on a grid; the only controls are the Shift/Ctrl indicators and Reset */
-    .files { position: absolute; left: 0; top: 0; right: 0; bottom: 64px; z-index: 1; pointer-events: none; }
-    .file { position: absolute; z-index: 1; pointer-events: auto; width: 88px; height: 88px; justify-content: center; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px 3px 4px; border-radius: 6px; border: 1px solid transparent; background: none; color: #fff; font-size: 10.5px; line-height: 1.25; cursor: default; touch-action: none; user-select: none; text-shadow: 0 1px 3px rgba(0,0,0,.85); transition: background .15s, border-color .15s; }
+    .files { position: absolute; left: 24px; top: 0; right: 24px; bottom: 72px; z-index: 1; pointer-events: none; }
+    .file { position: absolute; z-index: 1; pointer-events: auto; width: 104px; height: 100px; justify-content: flex-start; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 3px 4px; border-radius: 4px; border: 1px solid transparent; background: none; color: #fff; font: 400 12px/1.3 "Segoe UI Variable Text", "Segoe UI", var(--font); cursor: default; touch-action: none; user-select: none; text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 6px rgba(0,0,0,.6); transition: background .12s, border-color .12s; }
     .file:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); }
     .file[aria-pressed="true"] { background: rgba(51,153,255,.28); border-color: rgba(153,209,255,.7); }
     .file.made { border-color: rgba(153,209,255,.8); animation: pop .5s var(--ease); }
     .file.dragging { z-index: 2; transition: none; opacity: .92; cursor: grabbing; box-shadow: 0 14px 30px -8px rgba(0,0,0,.7); }
-    .file .ico { position: relative; width: 35px; height: 42px; flex: none; overflow: hidden; background: linear-gradient(180deg, #FFFFFF, #DDE4EE); box-shadow: 0 2px 5px rgba(0,0,0,.45); clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
-    .file .ico::after { content: ""; position: absolute; top: 0; right: 0; width: 10px; height: 10px; background: linear-gradient(to bottom left, transparent 50%, #AEB8C8 50%); }
-    .file .ico .tag { position: absolute; left: 0; right: 0; bottom: 0; height: 13px; display: flex; align-items: center; justify-content: center; font: 700 7px/1 var(--font); color: #08080A; letter-spacing: .03em; }
+    /* Windows 11 style desktop icons: a 48px Fluent page with a folded corner, or a photo thumbnail */
+    .file .ico { position: relative; width: 48px; height: 48px; flex: none; display: grid; place-items: center; }
+    .file .ico svg { width: 48px; height: 48px; display: block; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.45)); }
+    .file .ico.thumb { width: 64px; height: 48px; background-size: cover; background-position: center; box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 2px 6px rgba(0,0,0,.55); }
     .file .fname { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 100%; padding: 1px 3px; border-radius: 3px; text-align: center; word-break: break-word; }
     .file[aria-pressed="true"] .fname { background: rgba(0,90,200,.6); text-shadow: none; }
     @keyframes pop { from { transform: scale(.7); opacity: 0; } }
     .ghost { position: fixed; z-index: 100; pointer-events: none; transform: translate(-50%, -50%) rotate(-3deg); box-shadow: 0 16px 40px -10px #000; }
-    .keys { position: absolute; left: 14px; bottom: 12px; z-index: 4; display: flex; align-items: center; gap: 10px; pointer-events: none; }
+    .keys { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 4; display: flex; align-items: center; gap: 10px; pointer-events: none; padding: 8px; border-radius: 16px; background: rgba(8,8,10,.55); border: 1px solid rgba(255,255,255,.08); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
     .keycap { min-width: 84px; height: 42px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-weight: 600; font-size: 15px; color: #fff; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.22); border-bottom-width: 3px; transition: transform .1s, background .15s, border-color .15s; }
+    .touch .keycap { cursor: pointer; pointer-events: auto; }
     .keycap[aria-pressed="true"] { transform: translateY(2px); border-bottom-width: 1px; background: linear-gradient(180deg, var(--blue-top), var(--blue-bottom)); border-color: rgba(255,255,255,.45); }
-    .reset { position: absolute; right: 14px; bottom: 12px; z-index: 4; height: 42px; padding: 0 18px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 15px; color: #fff; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.22); pointer-events: auto; }
+    .reset { position: static; z-index: 4; height: 42px; padding: 0 18px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 15px; color: #fff; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.22); pointer-events: auto; }
     .reset:hover { background: rgba(0,0,0,.5); }
-    .hint { position: absolute; z-index: 3; left: 50%; top: 132px; transform: translateX(-50%); font-size: 14px; color: #fff; padding: 9px 16px; border-radius: 999px; background: rgba(47,105,207,.35); border: 1px solid rgba(110,168,247,.55); white-space: nowrap; transition: opacity .4s; }
+    .hint { position: absolute; z-index: 3; left: 50%; top: 120px; transform: translateX(-50%); font-size: 14px; color: #fff; padding: 9px 16px; border-radius: 999px; background: rgba(47,105,207,.35); border: 1px solid rgba(110,168,247,.55); white-space: nowrap; transition: opacity .4s; }
     .hint.gone { opacity: 0; }
 
     .wheel-layer { position: absolute; left: 50%; top: 300px; width: 348px; height: 348px; transform: translate(-50%, -50%); pointer-events: none; z-index: 5; }
@@ -187,7 +224,7 @@
     .move b { color: #fff; font-weight: 600; }
     .flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: auto; }
     .fchip { display: inline-flex; flex-direction: column; padding: 7px 11px; border-radius: 12px; background: rgba(28,28,31,.9); border: 1px solid rgba(255,255,255,.1); font-size: 13px; line-height: 1.25; }
-    .fchip small { color: var(--text-3); font-size: 11.5px; }
+    .fchip small { color: var(--text-3); font-size: 12px; }
     .fchip.after { border-color: rgba(110,168,247,.55); }
     .arrow { color: var(--text-3); }
     .case details { font-size: 14px; color: var(--text-2); }
@@ -198,13 +235,16 @@
 
     /* ---------- presets ---------- */
     .presets { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
-    .tlist { border-radius: var(--r-panel); padding: 12px; align-self: start; }
+    .tlist { border-radius: var(--r-panel); padding: 12px; align-self: stretch; height: 0; min-height: 100%; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent;
+      -webkit-mask-image: linear-gradient(#000 calc(100% - 40px), transparent); mask-image: linear-gradient(#000 calc(100% - 40px), transparent); padding-bottom: 40px; }
     .tlist .group { font-size: 13px; color: var(--text-3); padding: 10px 12px 4px; }
     .tlist button { width: 100%; text-align: left; padding: 9px 12px; border-radius: 12px; border: 0; background: none; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
     .tlist button b { font-weight: 600; font-size: 15px; display: block; }
     .tlist button small { color: var(--text-3); font-size: 13px; }
     .tlist button[aria-selected="true"] { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
-    .chain-panel { border-radius: var(--r-panel); padding: 30px; display: flex; flex-direction: column; gap: 26px; }
+    .chain-panel { border-radius: var(--r-panel); padding: 30px; display: flex; flex-direction: column; gap: 26px; min-height: 460px; }
+    .chain-panel .lane { height: 170px; }
+    .lane .gate b { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font: 700 11.5px/1 var(--font); color: #fff; background: linear-gradient(180deg, var(--blue-top), var(--blue-bottom)); }
     .chain-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .chain-title h3 { font-size: 26px; }
     .chain { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; counter-reset: step; }
@@ -213,8 +253,8 @@
     .chain .step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12.5px; font-weight: 700; background: linear-gradient(180deg, var(--blue-top), var(--blue-bottom)); }
     .chain .sep { color: var(--text-3); }
     .lane { position: relative; height: 116px; border-radius: 16px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.06); overflow: hidden; }
-    .lane .fchip { position: absolute; top: 50%; transform: translate(0, -50%); white-space: nowrap; transition: opacity .3s; }
-    .lane .gate { position: absolute; top: 12px; bottom: 12px; width: 2px; border-radius: 2px; background: rgba(110,168,247,.45); }
+    .lane .fchip { position: absolute; top: calc(50% + 14px); transform: translate(0, -50%); white-space: nowrap; transition: opacity .3s; }
+    .lane .gate { position: absolute; top: 40px; bottom: 12px; width: 2px; border-radius: 2px; background: rgba(110,168,247,.45); }
     .build { display: grid; grid-template-columns: 1fr minmax(0, 380px); gap: 26px; align-items: center; margin-top: 20px; border-radius: var(--r-panel); padding: 30px; }
     .facts { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
     .facts li { font-size: 15px; color: var(--text-2); }
@@ -232,12 +272,15 @@
     .changes tbody tr { transition: background .15s; }
     .changes tbody tr:hover { background: rgba(255,255,255,.03); }
     .changes .free, .changes .pro { vertical-align: 1px; }
+    .changes:not(.open) tr.more { display: none !important; }
+    .changes .more-btn { display: flex; margin: 10px auto 14px; min-height: 40px; font-size: 15px; }
 
     /* ---------- formats ---------- */
     .finder { border-radius: var(--r-panel); padding: 26px; }
     .search { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 18px; border-radius: 999px; background: #1C1C1F; border: 1px solid rgba(255,255,255,.12); }
     .search:focus-within { border-color: var(--blue-top); box-shadow: 0 0 0 4px rgba(74,140,240,.2); }
-    .search input { flex: 1; border: 0; outline: 0; background: none; font-size: 18px; }
+    .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 18px; text-overflow: ellipsis; }
+    .search svg { flex: none; }
     .search svg { width: 20px; height: 20px; opacity: .7; }
     .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .kinds button { cursor: pointer; }
@@ -247,7 +290,7 @@
     .rrow small { color: var(--text-3); font-size: 13.5px; display: block; margin-top: 2px; }
     .targets { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
     .tgt { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 999px; font-size: 13.5px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
-    .tgt .pro { height: 16px; font-size: 9.5px; padding: 0 5px; }
+    .tgt .pro { height: 18px; font-size: 10.5px; padding: 0 6px; }
     .empty { color: var(--text-2); font-size: 15px; }
 
     /* ---------- free & pro ---------- */
@@ -262,8 +305,9 @@
     .tier.pro-tier li::before { background-color: rgba(74,140,240,.45); }
 
     /* ---------- private ---------- */
-    .promises { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
-    .promise { border-radius: var(--r-card); padding: 22px; }
+    .promises { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0; border-radius: var(--r-panel); padding: 8px 0; }
+    .promise { padding: 22px 26px; }
+    .promise + .promise { border-left: 1px solid rgba(255,255,255,.07); }
     .promise canvas { width: 64px; height: 64px; margin: -4px 0 12px -6px; }
     .promise h3 { font-size: 18px; }
     .promise p { font-size: 14.5px; color: var(--text-2); margin-top: 6px; }
@@ -316,15 +360,18 @@
 
     /* ---------- responsive ---------- */
     @media (max-width: 1020px) {
-      .hero { grid-template-columns: 1fr; padding-top: 40px; }
+      .hero { padding-top: 32px; }
       .cases { grid-template-columns: 1fr 1fr; }
       .presets { grid-template-columns: 1fr; }
-      .tlist { display: flex; overflow-x: auto; gap: 6px; padding: 8px; scrollbar-width: none; }
+      .tlist { display: flex; overflow-x: auto; gap: 6px; padding: 8px; scrollbar-width: none; height: auto; min-height: 0; -webkit-mask-image: none; mask-image: none; }
+      .chain-panel { min-height: 0; }
       .tlist .group { display: none; }
       .tlist button { flex: none; width: auto; }
       .tlist button small { display: none; }
       .build, .dl, .fb { grid-template-columns: 1fr; }
       .promises { grid-template-columns: 1fr 1fr; }
+      .promise:nth-child(3) { border-left: 0; }
+      .promise:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.07); }
       .nav-links { display: none; }
       .nav .btn { margin-left: auto; }
     }
@@ -332,13 +379,21 @@
       section { padding-top: 80px; }
       .wrap { width: calc(100% - 32px); }
       .cases, .tiers, .promises { grid-template-columns: 1fr; }
+      .promise + .promise { border-left: 0; border-top: 1px solid rgba(255,255,255,.07); }
       .changes thead { display: none; }
       .changes tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 12px; border-top: 1px solid rgba(255,255,255,.07); }
       .changes tbody th, .changes tbody td { border: 0; padding: 0; width: auto !important; white-space: normal; }
       .changes tbody td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
       .changes tbody td:last-child { grid-column: 2; grid-row: 1; text-align: right; }
       .rrow { grid-template-columns: 1fr; }
-      .stage { height: 780px; border-radius: 26px; }
+      .stage { height: 720px; }
+      .hint { white-space: normal; text-align: center; width: max-content; max-width: 88%; }
+      .files { left: 8px; right: 8px; }
+      .file { width: 96px; height: 88px; font-size: 11.5px; gap: 4px; padding-top: 6px; }
+      .file .fname { word-break: normal; overflow-wrap: anywhere; padding: 1px 2px; }
+      .file .ico, .file .ico svg { width: 40px; height: 40px; }
+      .file .ico.thumb { width: 54px; height: 40px; }
+      #scene-eye { width: 360px; height: 360px; }
       .wheel-layer { width: 320px; height: 320px; }
       .facts { grid-template-columns: 1fr; }
       .dl { padding: 26px; }
@@ -347,6 +402,9 @@
     }
 
     /* ---------- reduced motion / paused ---------- */
+    @media (max-width: 359px) {
+      .file { width: 84px; font-size: 11px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .blob { animation: none !important; }
       .bloom, .file.made, .preset-menu.open, .toast.show { animation: none !important; }
@@ -358,7 +416,7 @@
 <body>
   <div class="backdrop" aria-hidden="true">
     <div class="scrollshift">
-      <div class="blob slate"></div><div class="blob mauve"></div><div class="blob teal"></div><div class="blob plum"></div>
+      <div class="blob slate"></div>
     </div>
     <canvas id="halftone"></canvas>
   </div>
@@ -390,21 +448,18 @@
     <div class="wrap hero">
       <div>
         <h1>Drop a file.<span>The wheel already knows.</span></h1>
-        <p class="lead">KhartTool is a free, offline drag-and-drop tool for Windows 10 and 11. Convert, compress and clean images, PDFs, Word files, spreadsheets, audio, video and archives. Nothing is uploaded.</p>
+        <p class="lead">A free drag-and-drop file tool for Windows. Convert, compress and clean images, PDFs, documents, audio and video, all offline. Nothing is uploaded.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#download" data-dl="setup" data-placement="hero"><svg aria-hidden="true"><use href="#i-win"/></svg>Download for Windows</a>
-          <a class="btn btn-glass" href="#playground" id="try-it">Try it here</a>
+          <a class="btn btn-glass" href="#playground" id="try-it">Watch it work</a>
         </div>
-        <div class="hero-meta">
-          <span class="chip">Version <span data-version-plain>0.2.0</span></span>
-          <span class="chip">Windows 10 and 11, 64-bit</span>
-          <span class="chip">No account, no uploads</span>
-        </div>
+        <p class="hero-note">Version <span data-version-plain>0.2.0</span> for Windows 10 and 11, 64-bit. No account needed.</p>
       </div>
     </div>
 
-    <div class="wrap stage-wrap">
-      <div class="stage glass" id="playground" aria-label="Try KhartTool: a working demo">
+    <div class="stage-wrap">
+      <div class="stage" id="playground" aria-label="Try KhartTool: a working demo">
+        <canvas id="scene-eye" width="1080" height="1080" aria-hidden="true"></canvas>
         <button class="pill" id="pill" type="button" aria-describedby="pg-status">
           <canvas class="eye" data-eye="52" data-ring="1" width="104" height="104" aria-hidden="true"></canvas>
           <span class="pill-text">
@@ -421,8 +476,8 @@
         <div class="keys">
           <span class="keycap" id="key-shift" aria-hidden="true" aria-pressed="false">Shift</span>
           <span class="keycap" id="key-ctrl" aria-hidden="true" aria-pressed="false">Ctrl</span>
+          <button class="reset" type="button" id="reset-desk">Reset</button>
         </div>
-        <button class="reset" type="button" id="reset-desk">Reset</button>
         <p class="sr-only" id="pg-status" aria-live="polite">Shift opens formats, Ctrl opens tools.</p>
       </div>
     </div>
@@ -480,23 +535,24 @@
           <p class="lead">The biggest update so far. Here is everything that changed, and whether it's free.</p>
         </div>
         <div class="changes glass">
-          <table>
+          <table id="changes-table">
             <thead><tr><th scope="col">What</th><th scope="col">What it means for you</th><th scope="col">Free or Pro</th></tr></thead>
             <tbody>
               <tr><th scope="row">Real output</th><td>The free version now saves your actual files. The 0.1 test builds saved blank ones.</td><td><span class="free">Free</span></td></tr>
-              <tr><th scope="row">First-run setup</th><td>Tell it what you work with (photos, documents, audio, video, archives) and your wheels fill themselves.</td><td><span class="free">Free</span></td></tr>
-              <tr><th scope="row">Your own wheels</th><td>Up to 12 slices per wheel, in your order. Export your setup and import it on another PC.</td><td><span class="free">Free</span></td></tr>
               <tr><th scope="row">Presets for every file type</th><td>Chain <span data-steps>37</span> steps for images, audio, video, PDF and Word. 9 ready-made templates; share presets as .ktpreset files.</td><td><span class="free">2 free</span> <span class="pro">PRO</span> unlimited</td></tr>
               <tr><th scope="row">40+ new formats</th><td>AVIF, PSD, JPEG 2000, TGA, Opus, M4A, MOV, XLSX, EPUB, 7Z, RAR, TAR and more.</td><td><span class="free">Free</span> <span class="pro">PRO</span> rare ones</td></tr>
-              <tr><th scope="row">New document conversions</th><td>PDF to EPUB, HTML and one image per page; Word to EPUB and HTML; spreadsheets to CSV and JSON and back.</td><td><span class="free">Free</span> <span class="pro">PRO</span> PDF to XLSX, PPTX</td></tr>
-              <tr><th scope="row">Archive window</th><td>Make ZIP, 7Z or RAR files with a compression level and a password. Extract 7Z, RAR and TAR too.</td><td><span class="free">ZIP free</span> <span class="pro">PRO</span> 7Z, RAR, password</td></tr>
               <tr><th scope="row">Metadata window</th><td>See what a file says about you, search it, show the location on a map, and remove private info in one click.</td><td><span class="free">Free</span></td></tr>
-              <tr><th scope="row">AI check</th><td>Shows the evidence a file carries about AI, checked offline. It never guesses "not AI".</td><td><span class="pro">PRO</span></td></tr>
-              <tr><th scope="row">New look</th><td>Dark glass windows, glass buttons and the blinking eye logo.</td><td><span class="free">Free</span></td></tr>
-              <tr><th scope="row">17 bugs fixed</th><td>Compress PDF works, phone photos keep their orientation, Polish and Cyrillic text survive PDF export, and a 10-second start-up freeze is gone.</td><td><span class="free">Free</span></td></tr>
-              <tr><th scope="row">Security</th><td>Updated image and window libraries. Shared presets can't choose where your files go.</td><td><span class="free">Free</span></td></tr>
+              <tr><th scope="row">Your own wheels</th><td>Up to 12 slices per wheel, in your order. Export your setup and import it on another PC.</td><td><span class="free">Free</span></td></tr>
+              <tr class="more"><th scope="row">First-run setup</th><td>Tell it what you work with (photos, documents, audio, video, archives) and your wheels fill themselves.</td><td><span class="free">Free</span></td></tr>
+              <tr class="more"><th scope="row">New document conversions</th><td>PDF to EPUB, HTML and one image per page; Word to EPUB and HTML; spreadsheets to CSV and JSON and back.</td><td><span class="free">Free</span> <span class="pro">PRO</span> PDF to XLSX, PPTX</td></tr>
+              <tr class="more"><th scope="row">Archive window</th><td>Make ZIP, 7Z or RAR files with a compression level and a password. Extract 7Z, RAR and TAR too.</td><td><span class="free">ZIP free</span> <span class="pro">PRO</span> 7Z, RAR, password</td></tr>
+              <tr class="more"><th scope="row">AI check</th><td>Shows the evidence a file carries about AI, checked offline. It never guesses "not AI".</td><td><span class="pro">PRO</span></td></tr>
+              <tr class="more"><th scope="row">New look</th><td>Dark glass windows, glass buttons and the blinking eye logo.</td><td><span class="free">Free</span></td></tr>
+              <tr class="more"><th scope="row">17 bugs fixed</th><td>Compress PDF works, phone photos keep their orientation, Polish and Cyrillic text survive PDF export, and a 10-second start-up freeze is gone.</td><td><span class="free">Free</span></td></tr>
+              <tr class="more"><th scope="row">Security</th><td>Updated image and window libraries. Shared presets can't choose where your files go.</td><td><span class="free">Free</span></td></tr>
             </tbody>
           </table>
+          <button class="btn btn-glass more-btn" type="button" id="changes-more" aria-expanded="false" aria-controls="changes-table">See all 12 changes</button>
         </div>
 
       </div>
@@ -559,11 +615,11 @@
         <div class="section-head">
           <h2>Your files stay on your PC.</h2>
         </div>
-        <div class="promises">
-          <div class="promise glass"><canvas data-glyph="user-off" data-cells="13" width="160" height="160" aria-hidden="true"></canvas><h3>No account</h3><p>Install it and drop a file. That's it.</p></div>
-          <div class="promise glass"><canvas data-glyph="cloud-off" data-cells="13" width="160" height="160" aria-hidden="true"></canvas><h3>No uploads</h3><p>Every conversion runs on your computer, offline.</p></div>
-          <div class="promise glass"><canvas data-glyph="privacy" data-cells="13" width="160" height="160" aria-hidden="true"></canvas><h3>No telemetry</h3><p>The app never connects to the internet by itself.</p></div>
-          <div class="promise glass"><canvas data-glyph="copy" data-cells="13" width="160" height="160" aria-hidden="true"></canvas><h3>Originals untouched</h3><p>Results are new files next to the original. Nothing is overwritten.</p></div>
+        <div class="promises glass">
+          <div class="promise"><canvas data-glyph="user-off" data-cells="13" width="160" height="160" aria-hidden="true"></canvas><h3>No account</h3><p>Install it and drop a file. That's it.</p></div>
+          <div class="promise"><canvas data-glyph="cloud-off" data-cells="13" width="160" height="160" aria-hidden="true"></canvas><h3>No uploads</h3><p>Every conversion runs on your computer, offline.</p></div>
+          <div class="promise"><canvas data-glyph="privacy" data-cells="13" width="160" height="160" aria-hidden="true"></canvas><h3>No telemetry</h3><p>The app never connects to the internet by itself.</p></div>
+          <div class="promise"><canvas data-glyph="copy" data-cells="13" width="160" height="160" aria-hidden="true"></canvas><h3>Originals untouched</h3><p>Results are new files next to the original. Nothing is overwritten.</p></div>
         </div>
         <p class="note">Two links open in your browser, only when you click them: a photo's location on a map, and the AI check's Check online.</p>
       </div>
@@ -889,6 +945,31 @@
           ctx.strokeStyle = "#fff"; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(s / 2, s / 2, s / 2 - 2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, this.ring.shown)); ctx.stroke();
         }
       };
+      // The demo's backdrop: the same eye, as large ASCII characters (port of EyeView, characters instead of squares)
+      function AsciiEye(canvas, track) {
+        this.c = canvas; this.ctx = canvas.getContext("2d"); this.anim = new Animator(track); this.ring = { show: false };
+        this.cells = track.cells; this.last = -1;
+        var W = canvas.width, cs = W / this.cells, cx = W / 2, rad = W / 2 + cs * 0.5;
+        this.cs = cs; this.idx = [];
+        for (var r = 0; r < this.cells; r++) for (var c = 0; c < this.cells; c++) { var x = (c + 0.5) * cs - cx, y = (r + 0.5) * cs - cx; if (x * x + y * y <= rad * rad * 0.98) this.idx.push(r * this.cells + c); }
+        this.ramp = " .:-=+*#%@";
+      }
+      AsciiEye.prototype.draw = function (now) {
+        if (this.hidden) return;
+        var g = this.anim.grid(now);
+        if (now - this.last < 1 / 24 && this.last >= 0) return; this.last = now;
+        var ctx = this.ctx, W = this.c.width, cs = this.cs, cells = this.cells, R = this.ramp, L = R.length;
+        ctx.clearRect(0, 0, W, W);
+        ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "700 " + Math.round(cs * 0.92) + "px " + (typeof MONO !== "undefined" ? MONO : "monospace");
+        for (var k = 0; k < this.idx.length; k++) {
+          var i = this.idx[k], v = g[i]; if (v < 0.05) continue;
+          var lv = Math.min(L - 1, Math.max(1, Math.round(v * (L - 1))));
+          var col = i % cells, row = (i - col) / cells;
+          ctx.fillStyle = "rgba(" + Math.round(200 + 55 * v) + "," + Math.round(214 + 41 * v) + ",255," + (0.08 + 0.5 * v).toFixed(3) + ")";
+          ctx.fillText(R[lv], (col + 0.5) * cs, (row + 0.5) * cs);
+        }
+      };
+
       var pillEye = null;
       function eyeLoop(now) {
         var busy = false;
@@ -898,21 +979,29 @@
       fetch("assets/eye_track.bin").then(function (r) { if (!r.ok) throw new Error("eye"); return r.arrayBuffer(); }).then(function (buf) {
         var track = new Track(buf);
         document.querySelectorAll("canvas[data-eye]").forEach(function (c) { var v = new EyeView(c, track); eyes.push(v); if (c.hasAttribute("data-ring")) pillEye = v; });
+        var sceneCanvas = document.getElementById("scene-eye");
+        if (sceneCanvas) {
+          var sceneEye = new AsciiEye(sceneCanvas, track); eyes.push(sceneEye);
+          if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { sceneEye.hidden = !es[0].isIntersecting; if (!sceneEye.hidden) wakeEyes(); }).observe(sceneCanvas);
+        }
         subscribe(eyeLoop);
       }).catch(function () {});
       function wakeEyes() { subscribe(eyeLoop); }
 
       // ============================================================ ASCII backdrop
       var MONO = 'ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace';
+      // Black background with a slow field of ASCII characters; near the cursor they brighten and turn the app's blue.
       (function asciiField() {
-        var cv = $("halftone"), ctx = cv.getContext("2d"), W = 0, H = 0, dpr = 1, CELL = 15, cols = 0, rows = 0;
-        var RAMP = " .·:-=+*#%", atlas = null, AW = 0, mx = -9999, my = -9999, lens = 0, last = 0, t0 = performance.now() / 1000;
+        var cv = $("halftone"), ctx = cv.getContext("2d"), W = 0, H = 0, dpr = 1, CELL = 10, cols = 0, rows = 0;
+        var RAMP = " .·:-=+*#%", atlas = null, blueAtlas = null, AW = 0, mx = -9999, my = -9999, lens = 0, last = 0, t0 = performance.now() / 1000;
         function buildAtlas() {
           AW = Math.ceil(CELL * dpr);
           atlas = document.createElement("canvas"); atlas.width = AW * RAMP.length; atlas.height = AW;
           var a = atlas.getContext("2d"); a.fillStyle = "#fff"; a.textAlign = "center"; a.textBaseline = "middle";
-          a.font = "600 " + Math.round(11.5 * dpr) + "px " + MONO;
+          a.font = "500 " + Math.round(8 * dpr) + "px " + MONO;
           for (var i = 1; i < RAMP.length; i++) a.fillText(RAMP[i], i * AW + AW / 2, AW / 2 + dpr * 0.5);
+          blueAtlas = document.createElement("canvas"); blueAtlas.width = atlas.width; blueAtlas.height = AW;
+          var b = blueAtlas.getContext("2d"); b.drawImage(atlas, 0, 0); b.globalCompositeOperation = "source-in"; b.fillStyle = "#6EA8F7"; b.fillRect(0, 0, blueAtlas.width, AW);
         }
         function size() {
           dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
@@ -922,7 +1011,7 @@
         function draw(now) {
           var t = paused() ? 7 : now - t0;
           ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-          var R = 190, R2 = R * R, L = RAMP.length;
+          var R = 150, R2 = R * R, L = RAMP.length;
           for (var r = 0; r < rows; r++) {
             var y = r * CELL, fy = 0.35 + 0.65 * (y / H);
             for (var c = 0; c < cols; c++) {
@@ -933,8 +1022,8 @@
               if (lens > 0) { var dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy; if (d2 < R2) boost = (1 - Math.sqrt(d2) / R) * lens; }
               var lv = Math.min(L - 1, Math.floor((v * 0.85 + boost * 0.6) * L));
               if (lv <= 0) continue;
-              ctx.globalAlpha = Math.min(0.5, (0.05 + v * 0.13 + boost * 0.3) * fy);
-              ctx.drawImage(atlas, lv * AW, 0, AW, AW, Math.round(x * dpr), Math.round(y * dpr), AW, AW);
+              ctx.globalAlpha = Math.min(0.26, (0.02 + v * 0.07 + boost * 0.18) * fy);
+              ctx.drawImage(boost > 0.25 ? blueAtlas : atlas, lv * AW, 0, AW, AW, Math.round(x * dpr), Math.round(y * dpr), AW, AW);
             }
           }
           ctx.globalAlpha = 1;
@@ -998,7 +1087,7 @@
 
       // ============================================================ data from the app
       var DATA = null;
-      var KIND_COLOR = { image: "#6EA8F7", audio: "#B39DDB", video: "#E8A0B4", pdf: "#F28B82", docx: "#8AB4F8", text: "#C6C6CC", sheet: "#81C995", archive: "#FDD663" };
+      var KIND_COLOR = { image: "#6EA8F7", audio: "#9CC3FA", video: "#6EA8F7", pdf: "#4A8CF0", docx: "#9CC3FA", text: "#DCE8FA", sheet: "#BBD5FB", archive: "#DCE8FA" };
       var KIND_TAG = { image: "IMG", audio: "AUD", video: "VID", pdf: "PDF", docx: "DOC", text: "TXT", sheet: "XLS", archive: "ZIP" };
       fetch("assets/kt-data.json").then(function (r) { return r.json(); }).then(function (d) { DATA = d; init(); }).catch(function () { $("pg-status").textContent = "The demo needs its data file (assets/kt-data.json)."; });
 
@@ -1044,10 +1133,40 @@
         return base + (ext || ".mp4");
       }
 
+      // ============================================================ photo thumbnails for the demo's image files (drawn, no stock photos)
+      function svgUri(svg) { return "data:image/svg+xml," + encodeURIComponent(svg); }
+      var THUMBS = [
+        // holiday.jpg: sunset over the sea
+        svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 54"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1B3D"/><stop offset=".55" stop-color="#2F69CF"/><stop offset="1" stop-color="#9CC3FA"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E4FA8"/><stop offset="1" stop-color="#06122B"/></linearGradient></defs><rect width="60" height="54" fill="url(#s)"/><circle cx="38" cy="31" r="7" fill="#FFFFFF"/><rect y="33" width="60" height="21" fill="url(#w)"/><path d="M22 38h18M18 42h26M26 46h12" stroke="#9CC3FA" stroke-width="1" opacity=".7"/></svg>'),
+        // IMG_3301.heic: green hills and sky
+        svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 54"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F69CF"/><stop offset="1" stop-color="#BBD5FB"/></linearGradient></defs><rect width="60" height="54" fill="url(#s)"/><ellipse cx="14" cy="12" rx="8" ry="3" fill="#fff" opacity=".85"/><ellipse cx="44" cy="9" rx="6" ry="2.4" fill="#fff" opacity=".7"/><path d="M0 36 Q15 24 30 34 T60 30 V54 H0Z" fill="#1E4FA8"/><path d="M0 44 Q20 34 40 42 T60 40 V54 H0Z" fill="#0F2E66"/><circle cx="44" cy="40" r="2" fill="#0B1B3D"/><circle cx="44" cy="37" r="4" fill="#163E86"/></svg>'),
+        // mountains.png: snowy peaks at dusk
+        svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 54"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030A1C"/><stop offset="1" stop-color="#2F69CF"/></linearGradient></defs><rect width="60" height="54" fill="url(#s)"/><circle cx="47" cy="12" r="3" fill="#FFFFFF"/><path d="M0 46 L16 22 L26 36 L38 16 L60 44 V54 H0Z" fill="#163E86"/><path d="M16 22 L20 28 L17 27 L13 27Z M38 16 L43 23 L39 22 L34 22Z" fill="#FFFFFF"/><path d="M0 50 L22 38 L40 48 L60 40 V54 H0Z" fill="#06122B"/></svg>')
+      ];
+
+      // Windows 11 (Fluent) style file icons, drawn in white and the app's blue only
+      function winIcon(kind) {
+        var page = '<path d="M11 3h18l10 10v30a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#FFFFFF" stroke="#C3CCD8" stroke-width=".8"/>' +
+                   '<path d="M29 3v8a2 2 0 0 0 2 2h8z" fill="#DCE3EC" stroke="#C3CCD8" stroke-width=".8" stroke-linejoin="round"/>';
+        var B = "#2F69CF", L = "#6EA8F7", g = "";
+        if (kind === "archive") return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 10a3 3 0 0 1 3-3h11l4 4h19a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="' + B + '"/>' +
+          '<path d="M4 16h40v20a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="' + L + '"/><rect x="21" y="11" width="6" height="28" fill="#E9F1FD"/>' +
+          '<path d="M21 14h3v3h-3zm3 3h3v3h-3zm-3 3h3v3h-3zm3 3h3v3h-3z" fill="#9CB4D8"/><rect x="20.5" y="27" width="7" height="8" rx="1.5" fill="#FFFFFF" stroke="#9CB4D8" stroke-width=".8"/></svg>';
+        if (kind === "docx" || kind === "text") g = '<path d="M15 20h18M15 25h18M15 30h18M15 35h12" stroke="' + (kind === "docx" ? B : "#9AA6B6") + '" stroke-width="2" stroke-linecap="round"/>';
+        else if (kind === "sheet") g = '<rect x="14" y="19" width="20" height="17" rx="1.5" fill="none" stroke="' + B + '" stroke-width="1.6"/><path d="M14 25h20M14 30.5h20M21 19v17M27.5 19v17" stroke="' + B + '" stroke-width="1.4"/>';
+        else if (kind === "pdf") g = '<rect x="12" y="24" width="24" height="12" rx="2" fill="' + B + '"/><text x="24" y="33" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#fff">PDF</text><path d="M15 19h18" stroke="#B8C4D4" stroke-width="2" stroke-linecap="round"/>';
+        else if (kind === "audio") g = '<path d="M27 18v12.5a3.5 3.5 0 1 1-2-3.2V20.5l-7 1.6v10.4a3.5 3.5 0 1 1-2-3.2V20.4z" fill="' + B + '"/>';
+        else if (kind === "video") g = '<rect x="13" y="20" width="22" height="16" rx="2.5" fill="' + B + '"/><path d="M22 24.5v7l6-3.5z" fill="#fff"/>';
+        else g = '<path d="M15 22h18M15 27h18M15 32h12" stroke="#9AA6B6" stroke-width="2" stroke-linecap="round"/>';
+        return '<svg viewBox="0 0 48 48" aria-hidden="true">' + page + g + '</svg>';
+      }
+
       // ============================================================ playground
       function playground() {
         var FILES = [
-          { name: "holiday.jpg", kind: "image", size: "4.2 MB" },
+          { name: "holiday.jpg", kind: "image", size: "4.2 MB", thumb: 0 },
+          { name: "IMG_3301.heic", kind: "image", size: "3.1 MB", thumb: 1 },
+          { name: "mountains.png", kind: "image", size: "6.8 MB", thumb: 2 },
           { name: "scan.pdf", kind: "pdf", size: "9.8 MB" },
           { name: "clip.mp4", kind: "video", size: "38 MB" },
           { name: "voice.m4a", kind: "audio", size: "2.1 MB" },
@@ -1063,39 +1182,59 @@
         function baseOf(n) { var i = n.lastIndexOf("."); return i < 0 ? n : n.slice(0, i); }
         function fileChip(f, made) {
           var b = el("button", "file" + (made ? " made" : "")); b.type = "button"; b.setAttribute("aria-pressed", "false");
-          var ico = el("span", "ico"), tag = el("span", "tag", KIND_TAG[f.kind] || "FILE"); tag.style.background = KIND_COLOR[f.kind] || "#ccc";
-          ico.appendChild(tag); b.appendChild(ico); b.appendChild(el("span", "fname", f.name)); b._file = f;
+          var ico = el("span", "ico");
+          var th = f.thumb != null ? f.thumb : (f.kind === "image" ? thumbFor(f.name) : null);
+          if (th != null) { ico.classList.add("thumb"); ico.style.backgroundImage = "url(\"" + THUMBS[th] + "\")"; f.thumb = th; }
+          else ico.innerHTML = winIcon(f.kind);
+          b.appendChild(ico); b.appendChild(el("span", "fname", f.name)); b._file = f;
           b.setAttribute("aria-label", f.name + (made ? ", new file" : ""));
           return b;
         }
+        function thumbFor(name) { var base = baseOf(name); for (var i = 0; i < FILES.length; i++) if (FILES[i].thumb != null && baseOf(FILES[i].name) === base) return FILES[i].thumb; return null; }
         // desktop icons are scattered at random on every load and Reset; they stay where you drop them
-        var ICON = 88;
+        var ICON = innerWidth < 360 ? 84 : innerWidth < 760 ? 96 : 104;
         function positions() { return [].map.call(filesBox.querySelectorAll(".file"), function (x) { return { x: x.offsetLeft, y: x.offsetTop }; }); }
         function overlaps(x, y, others) {
           var fr = filesBox.getBoundingClientRect(), pr = pill.getBoundingClientRect();
-          var px = pr.left - fr.left, py = pr.top - fr.top;
-          if (x < px + pr.width + 8 && x + ICON > px - 8 && y < py + pr.height + 8 && y + ICON > py - 8) return true;
+          var hr = hint.getBoundingClientRect(), top = Math.max(pr.bottom, hint.classList.contains("gone") ? 0 : hr.bottom);
+          var px = Math.min(pr.left, hr.left) - fr.left, py = pr.top - fr.top, pw = Math.max(pr.right, hr.right) - fr.left - px, ph = top - pr.top;
+          if (x < px + pw + 8 && x + ICON > px - 8 && y < py + ph + 8 && y + ICON > py - 8) return true;
           for (var i = 0; i < others.length; i++) { var o = others[i]; if (x < o.x + ICON + 6 && x + ICON > o.x - 6 && y < o.y + ICON + 6 && y + ICON > o.y - 6) return true; }
           return false;
         }
-        function scatter(b, others) {
-          var W = filesBox.clientWidth, H = filesBox.clientHeight, x = 0, y = 0;
-          for (var t = 0; t < 80; t++) {
-            x = Math.random() * Math.max(0, W - ICON); y = Math.random() * Math.max(0, H - ICON);
-            if (!overlaps(x, y, others)) break;
+        // Free spots on a loose grid (never under the pill or the hint), filled in random order with a little jitter,
+        // so icons never pile up on small screens.
+        function freeSlot(others) {
+          var W = filesBox.clientWidth, H = filesBox.clientHeight, cw = ICON + 8, ch = ICON + 8;
+          var cols = Math.max(1, Math.floor(W / cw)), rows = Math.max(1, Math.floor(H / ch)), gx = (W - cols * cw) / 2, gy = (H - rows * ch) / 2, slots = [];
+          for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+            var x = gx + c * cw + 4 + (Math.random() - .5) * 6, y = gy + r * ch + 4 + (Math.random() - .5) * 6;
+            if (!overlaps(x, y, others)) slots.push([x, y]);
           }
-          b.style.left = Math.round(x) + "px"; b.style.top = Math.round(y) + "px";
+          if (slots.length) return slots[(Math.random() * slots.length) | 0];
+          return [Math.random() * Math.max(0, W - ICON), Math.random() * Math.max(0, H - ICON)];
         }
+        function scatter(b, others) {
+          var pos = freeSlot(others);
+          b.style.left = Math.round(Math.max(0, pos[0])) + "px"; b.style.top = Math.round(Math.max(0, pos[1])) + "px";
+        }
+        // On resize keep each icon at the same relative place, so a narrow-then-wide window doesn't stack them on the left
+        var lastW = 0, lastH = 0;
         function fitIcons() {
+          var W = filesBox.clientWidth, H = filesBox.clientHeight;
+          if (!lastW || !lastH) { lastW = W; lastH = H; return; }
           filesBox.querySelectorAll(".file").forEach(function (x) {
-            var maxL = Math.max(0, filesBox.clientWidth - x.offsetWidth), maxT = Math.max(0, filesBox.clientHeight - x.offsetHeight);
-            x.style.left = Math.min(maxL, Math.max(0, x.offsetLeft)) + "px"; x.style.top = Math.min(maxT, Math.max(0, x.offsetTop)) + "px";
+            var fx = x.offsetLeft / Math.max(1, lastW - x.offsetWidth), fy = x.offsetTop / Math.max(1, lastH - x.offsetHeight);
+            x.style.left = Math.round(Math.min(1, Math.max(0, fx)) * Math.max(0, W - x.offsetWidth)) + "px";
+            x.style.top = Math.round(Math.min(1, Math.max(0, fy)) * Math.max(0, H - x.offsetHeight)) + "px";
           });
+          lastW = W; lastH = H;
         }
         addEventListener("resize", fitIcons);
         function renderFiles() {
           filesBox.innerHTML = "";
           FILES.forEach(function (f) { var b = fileChip(f); scatter(b, positions()); filesBox.appendChild(b); });
+          lastW = filesBox.clientWidth; lastH = filesBox.clientHeight;
         }
         renderFiles();
         function addResult(name, kind) {
@@ -1355,17 +1494,38 @@
             trackEvent("demo_preset_run", { placement: preset.id });
           }, labels);
         }
-        function dropOn(f) {
+        function dropOn(f, at) {
           hint.classList.add("gone");
           if (busy) return;
           var m = mode();
-          if (m === "preset") runPreset(f); else openWheel(f, m);
+          if (m === "preset") runPreset(f); else openWheel(f, m, at);
         }
+
+        // ---- touch screens have no Shift or Ctrl: the two keys become toggles you tap, and tapping a file
+        // while one is on opens that wheel right at the file
+        var TOUCH = matchMedia("(hover: none), (pointer: coarse)").matches;
+        if (TOUCH) {
+          $("playground").classList.add("touch");
+          hint.textContent = "Tap a file, then the pill. Tap Shift or Ctrl first to get a wheel.";
+          ["shift", "ctrl"].forEach(function (k) {
+            var cap = $("key-" + k);
+            cap.removeAttribute("aria-hidden"); cap.setAttribute("role", "button"); cap.setAttribute("tabindex", "0");
+            cap.setAttribute("aria-label", k === "shift" ? "Shift: formats wheel" : "Ctrl: tools wheel");
+            cap.addEventListener("click", function (e) { e.stopPropagation(); firstTouch(); closeWheel(-1); setMod(k, !mods[k]); });
+          });
+        }
+        // a tap outside an open wheel closes it
+        $("playground").addEventListener("pointerdown", function (e) {
+          if (!wheelOpen || dragging) return;
+          if (e.target.closest(".kt-slice") || e.target.closest(".keycap")) return;
+          closeWheel(-1); say("Wheel closed.");
+        });
 
         // ---- selection + pill press (keyboard and touch without dragging)
         filesBox.addEventListener("click", function (e) {
           var b = e.target.closest(".file"); if (!b || dragMoved) return; firstTouch();
           filesBox.querySelectorAll(".file").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          if (TOUCH && mode() !== "preset") { var r = b.getBoundingClientRect(); selected = b._file; dropOn(b._file, [r.left + r.width / 2, r.top + r.height / 2]); return; }
           selected = b._file; say(selected.name + " selected. Press the pill to drop it" + (mods.shift ? " with Shift." : mods.ctrl ? " with Ctrl." : "."));
         });
         pill.addEventListener("click", function (e) {
@@ -1419,25 +1579,28 @@
         filesBox.addEventListener("pointerup", endDrag);
         filesBox.addEventListener("pointercancel", endDrag);
 
-        $("try-it").addEventListener("click", function () { setTimeout(function () { var f = filesBox.querySelector(".file"); if (f) f.focus({ preventScroll: true }); }, 400); });
 
         // ---- first visit: one hint, then one automatic Drop after 6 s of no interaction
         function firstTouch() { if (interacted) return; interacted = true; hint.classList.add("gone"); clearTimeout(autoTimer); }
-        var autoTimer = setTimeout(function autoplay() {
-          if (interacted || paused()) return;
-          var rect = $("playground").getBoundingClientRect(); if (rect.bottom < 0 || rect.top > innerHeight) { autoTimer = setTimeout(autoplay, 2000); return; }
+        var autoTimer = setTimeout(autoplay, 6000);
+        $("try-it").addEventListener("click", function () { clearTimeout(autoTimer); setTimeout(function () { autoplay(true); }, 650); });
+        function autoplay(force) {
+          force = force === true;
+          if (!force && (interacted || paused())) return;
+          if (busy || wheelOpen) return;
+          var rect = $("playground").getBoundingClientRect(); if (!force && (rect.bottom < 0 || rect.top > innerHeight)) { autoTimer = setTimeout(autoplay, 2000); return; }
           var chip = filesBox.querySelector(".file"), from = chip.getBoundingClientRect(), to = pill.getBoundingClientRect();
           var g = chip.cloneNode(true); g.classList.add("ghost"); document.body.appendChild(g);
           var t0 = performance.now(), D = 1100;
           hint.classList.add("gone");
           (function fly() {
-            if (interacted) { g.remove(); return; }
+            if (interacted && !force) { g.remove(); return; }
             var p = Math.min(1, (performance.now() - t0) / D), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
             var x = from.left + from.width / 2 + (to.left + to.width / 2 - from.left - from.width / 2) * e, y = from.top + from.height / 2 + (to.top + to.height / 2 - from.top - from.height / 2) * e - Math.sin(p * Math.PI) * 60;
             g.style.left = x + "px"; g.style.top = y + "px"; pill.classList.toggle("hot", p > .8);
             if (p < 1) requestAnimationFrame(fly); else { g.remove(); pill.classList.remove("hot"); dropOn(chip._file); }
           })();
-        }, 6000);
+        }
       }
 
       // ============================================================ for everyone
@@ -1546,7 +1709,7 @@
           var sample = { image: ["holiday.jpg", "beach.png", "sunset.jpg"], audio: ["memo.m4a", "call.wav", "idea.opus"], video: ["clip.mp4", "trip.mov", "demo.webm"], pdf: ["contract.pdf", "notes.pdf", "invoice.pdf"] }[t.kind] || ["file"];
           var out = presetOutput(t, "x"); var ext = out.slice(out.lastIndexOf("."));
           lane.innerHTML = "";
-          var n = t.steps.length; for (var k = 1; k <= n; k++) { var g = el("span", "gate"); g.style.left = (14 + 66 * k / (n + 1)) + "%"; lane.appendChild(g); }
+          var n = t.steps.length; for (var k = 1; k <= n; k++) { var g = el("span", "gate"); g.appendChild(el("b", null, String(k))); g.style.left = (14 + 66 * k / (n + 1)) + "%"; lane.appendChild(g); }
           var zip = /\.zip$/.test(out), onePdf = t.steps.some(function (s) { return s.id === "image.to_pdf"; });
           sample.forEach(function (name, k) {
             var c = el("span", "fchip", name); c.style.left = "2%"; c.style.marginTop = ((k - 1) * 34) + "px"; c.style.zIndex = 3 - k; lane.appendChild(c);
@@ -1566,9 +1729,39 @@
           });
         }
         show(0);
-        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !played) { played = true; show(chosen); } }); }, { threshold: .4 });
+        // replay the files going through the steps every few seconds while the panel is on screen
+        var inView = false, replay = null;
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            inView = e.isIntersecting;
+            if (inView && !played) { played = true; show(chosen); }
+            clearInterval(replay);
+            if (inView && !paused()) replay = setInterval(function () { if (!document.hidden && !paused()) show(chosen); }, 5200);
+          });
+        }, { threshold: .4 });
         io.observe($("chain-panel"));
       }
+
+      // ============================================================ heading light: runs once per heading as it scrolls in
+      (function () {
+        if (paused() || !("IntersectionObserver" in window)) return;
+        root.classList.add("js-sweep");
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("lit"); io.unobserve(e.target); } }); }, { threshold: .8 });
+        document.querySelectorAll("section h2").forEach(function (h) { io.observe(h); });
+      })();
+
+      // ============================================================ what's new: show all
+      (function () {
+        var btn = $("changes-more"); if (!btn) return;
+        var box = btn.closest(".changes"), n = box.querySelectorAll("tbody tr").length, top = n - box.querySelectorAll("tbody tr.more").length;
+        btn.textContent = "See all " + n + " changes";
+        btn.addEventListener("click", function () {
+          var open = box.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.textContent = open ? "Show the top " + top : "See all " + n + " changes";
+          if (!open) box.scrollIntoView({ block: "nearest" });
+        });
+      })();
 
       // ============================================================ formats finder
       function finder() {
