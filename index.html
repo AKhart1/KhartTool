@@ -1639,11 +1639,6 @@
         event.preventDefault();
         var form = event.currentTarget, note = $("form-note"), button = $("feedback-submit");
         trackEvent("feedback_submit", { role: $("role").value });
-        if (form.querySelector("input[name='access_key']").value === "36ea1fe1-bd40-4b6a-9265-b7812d614124") {
-          window.open(issueUrl(), "_blank", "noopener");
-          note.textContent = "Opened a pre-filled GitHub issue in a new tab. Just press Submit there.";
-          return;
-        }
         button.disabled = true; note.textContent = "Sending…";
         fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
           .then(function (res) { return res.json(); })
